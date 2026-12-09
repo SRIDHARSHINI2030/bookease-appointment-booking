@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">Hair · Skin · Wellness</p>
+      <h1>Book your next visit in under a minute</h1>
+      <p class="lead">Pick a service, choose a free time slot and get an instant confirmation. No calls, no waiting.</p>
+      <a href="{{ url_for('book') }}" class="btn">Book an appointment</a>
+    </div>
+    <div class="hero-card">
+      <h3>Opening hours</h3>
+      <ul class="hours">
+        {% for h in hours %}
+          <li><span>{{ weekdays[h.weekday] }}</span>
+            <span>{% if h.closed %}Closed{% else %}{{ h.open_time }} – {{ h.close_time }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="container">
+  <h2>Services</h2>
+  <div class="grid">
+    {% for s in services %}
+      <article class="card service">
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.description }}</p>
+        <div class="meta"><span>⏱ {{ s.duration_min }} min</span><strong>{{ s.price|money }}</strong></div>
+        <a class="btn btn-outline" href="{{ url_for('book', service=s.id) }}">Book this</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

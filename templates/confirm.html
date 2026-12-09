@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ b.ref }} · {{ business }}{% endblock %}
+{% block content %}
+<div class="card confirm">
+  {% if b.status == 'cancelled' %}
+    <h1>Booking cancelled</h1>
+  {% else %}
+    <div class="tick">✓</div>
+    <h1>You're booked!</h1>
+    <p class="lead">Save your reference number. Show it at the front desk when you arrive.</p>
+  {% endif %}
+  <dl class="details">
+    <dt>Reference</dt><dd><strong>{{ b.ref }}</strong></dd>
+    <dt>Service</dt><dd>{{ b.service_name }} ({{ b.duration_min }} min)</dd>
+    <dt>When</dt><dd>{{ b.start_at|nice_dt }}</dd>
+    <dt>Name</dt><dd>{{ b.customer_name }}</dd>
+    <dt>Price</dt><dd>{{ b.price|money }} (pay at the studio)</dd>
+    <dt>Status</dt><dd><span class="badge badge-{{ b.status }}">{{ b.status }}</span></dd>
+  </dl>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('booking_ics', ref=b.ref) }}">Add to calendar</a>
+    <a class="btn btn-outline" href="{{ url_for('index') }}">Back to home</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Book an appointment · {{ business }}{% endblock %}
+{% block content %}
+<h1>Book an appointment</h1>
+<form method="post" class="card booking-form" id="booking-form">
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <div class="step">
+    <span class="step-no">1</span>
+    <label>Service
+      <select name="service_id" id="service" required>
+        <option value="">Choose a service…</option>
+        {% for s in services %}
+          <option value="{{ s.id }}" data-duration="{{ s.duration_min }}" data-price="{{ s.price|money }}"
+            {% if form.service_id|string == s.id|string %}selected{% endif %}>{{ s.name }} · {{ s.duration_min }} min · {{ s.price|money }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="step">
+    <span class="step-no">2</span>
+    <label>Date
+      <input type="date" name="date" id="date" required max="{{ max_date }}" value="{{ form.date or '' }}">
+    </label>
+  </div>
+  <div class="step">
+    <span class="step-no">3</span>
+    <div class="slots-wrap">
+      <span class="label">Available times</span>
+      <div id="slots" class="slots"><p class="muted">Choose a service and a date to see free times.</p></div>
+      <input type="hidden" name="slot" id="slot" value="{{ form.slot or '' }}" required>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-no">4</span>
+    <div class="fields">
+      <label>Full name <input name="name" required maxlength="80" value="{{ form.name or '' }}"></label>
+      <label>Phone <input name="phone" required maxlength="30" value="{{ form.phone or '' }}"></label>
+      <label>Email (optional) <input type="email" name="email" maxlength="120" value="{{ form.email or '' }}"></label>
+      <label class="wide">Notes (optional) <textarea name="notes" rows="2" maxlength="500">{{ form.notes or '' }}</textarea></label>
+    </div>
+  </div>
+  <button class="btn" id="submit" disabled>Confirm booking</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='book.js') }}"></script>{% endblock %}
