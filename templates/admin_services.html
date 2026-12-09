@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Services · Admin{% endblock %}
+{% block body_class %}admin{% endblock %}
+{% block content %}
+<h1>Services</h1>
+<div class="two-col">
+  <div class="card table-card">
+    <table>
+      <thead><tr><th>Service</th><th>Duration</th><th>Price</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for s in services %}
+        <tr class="{{ '' if s.active else 'muted' }}">
+          <td>{{ s.name }}<br><small class="muted">{{ s.description }}</small></td>
+          <td>{{ s.duration_min }} min</td>
+          <td>{{ s.price|money }}</td>
+          <td><span class="badge {{ 'badge-completed' if s.active else 'badge-cancelled' }}">{{ 'active' if s.active else 'hidden' }}</span></td>
+          <td>
+            <form method="post" action="{{ url_for('admin_toggle_service', service_id=s.id) }}" class="inline">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}">
+              <button class="link">{{ 'Hide' if s.active else 'Show' }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form method="post" class="card">
+    <h3>Add a service</h3>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label>Name <input name="name" required maxlength="60"></label>
+    <label>Description <textarea name="description" rows="2" maxlength="200"></textarea></label>
+    <label>Duration (minutes) <input type="number" name="duration_min" min="15" step="15" value="30" required></label>
+    <label>Price <input type="number" name="price" min="0" step="1" value="30" required></label>
+    <button class="btn">Add service</button>
+  </form>
+</div>
+{% endblock %}

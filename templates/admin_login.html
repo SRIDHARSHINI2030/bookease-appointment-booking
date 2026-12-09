@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admin login · {{ business }}{% endblock %}
+{% block content %}
+<form method="post" class="card narrow">
+  <h1>Staff login</h1>
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <label>Password <input type="password" name="password" required autofocus></label>
+  <button class="btn">Log in</button>
+</form>
+{% endblock %}
